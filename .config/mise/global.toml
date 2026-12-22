@@ -1,3 +1,6 @@
+[settings]
+self_update.auto = true
+
 [tools]
 python = "3.14"
 java = "25"

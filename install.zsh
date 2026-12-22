@@ -35,6 +35,8 @@ _ask_yn _mise 'install mise'
 
 # packages
 
+export PATH="$HOME/.local/bin:$PATH"
+
 if [[ "$OSTYPE" == darwin* ]]; then
   if ! command -v brew >/dev/null 2>&1; then
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -42,7 +44,6 @@ if [[ "$OSTYPE" == darwin* ]]; then
 
   brew install git sheldon fzf zoxide
   [[ "$_git_sign" == y ]] && brew install gpg
-  [[ "$_mise" == y ]] && brew install mise
 
   _login_shell=$(dscl . -read "/Users/$USER" UserShell 2>/dev/null | awk '{print $2}')
 elif command -v apt >/dev/null 2>&1; then
@@ -50,19 +51,24 @@ elif command -v apt >/dev/null 2>&1; then
   sudo apt install -y git fzf zoxide
   [[ "$_git_sign" == y ]] && sudo apt install -y gpg
 
-  export PATH="$HOME/.local/bin:$PATH"
   if ! command -v sheldon >/dev/null 2>&1; then
     curl --proto '=https' -fLsS https://rossmacarthur.github.io/install/crate.sh \
       | bash -s -- --repo rossmacarthur/sheldon --to ~/.local/bin
-  fi
-  if [[ "$_mise" == y ]] && ! command -v mise >/dev/null 2>&1; then
-    curl -fsSL https://mise.run | sh
   fi
 
   _login_shell=$(getent passwd "$USER" | cut -d: -f7)
 else
   echo "${0:t}: Installer not supported on this system." >&2
   exit 1
+fi
+
+# mise
+
+if [[ "$_mise" == y ]]; then
+  if ! command -v mise >/dev/null 2>&1; then
+    curl -fsSL https://mise.run | sh
+  fi
+  mise completion zsh --install
 fi
 
 # login shell

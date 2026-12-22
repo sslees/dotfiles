@@ -7,6 +7,7 @@ elif [[ "$OSTYPE" == linux-gnu* ]]; then
   source ~/dotfiles/linux.zsh
 fi
 
+fpath+=(~/.local/share/zsh/site-functions)
 autoload -Uz compinit && compinit
 
 eval "$(sheldon source)"
