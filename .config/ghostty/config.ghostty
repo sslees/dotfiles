@@ -1,0 +1,5 @@
+font-family = "JetBrainsMono Nerd Font"
+font-feature = -calt
+macos-option-as-alt = left
+keybind = super+arrow_left=text:\x1bOH
+keybind = super+arrow_right=text:\x1bOF

@@ -13,6 +13,8 @@ autoload -Uz compinit && compinit
 eval "$(sheldon source)"
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
+bindkey '^[OH' beginning-of-line
+bindkey '^[OF' end-of-line
 
 command -v fzf >/dev/null && source <(fzf --zsh)
 command -v zoxide >/dev/null && eval "$(zoxide init zsh)"

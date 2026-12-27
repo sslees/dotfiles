@@ -43,6 +43,8 @@ if [[ "$OSTYPE" == darwin* ]]; then
   fi
 
   brew install git sheldon fzf zoxide
+  brew install neovim ripgrep fd lazygit
+  brew install --cask ghostty font-jetbrains-mono-nerd-font
   [[ "$_git_sign" == y ]] && brew install gpg
 
   _login_shell=$(dscl . -read "/Users/$USER" UserShell 2>/dev/null | awk '{print $2}')
@@ -152,6 +154,11 @@ _links=(
   .zshrc ~/.zshrc
   .config/git/ignore ~/.config/git/ignore
   .config/sheldon/plugins.toml ~/.config/sheldon/plugins.toml
+  .config/nvim ~/.config/nvim
+)
+[[ "$OSTYPE" == darwin* ]] && _links+=(
+  .config/ghostty/config.ghostty
+  ~/Library/Application\ Support/com.mitchellh.ghostty/config.ghostty
 )
 [[ "$_mise" == y ]] && _links+=(.config/mise/global.toml ~/.config/mise/config.toml)
 
@@ -160,7 +167,7 @@ for _src _dst in $_links; do
     echo "${0:t}: $_dst exists and is not a symlink." >&2
     exit 1
   fi
-  mkdir -p "${_dst:h}" && ln -sf ~/dotfiles/"$_src" "$_dst"
+  mkdir -p "${_dst:h}" && ln -sfn ~/dotfiles/"$_src" "$_dst"
 done
 
 # misc
