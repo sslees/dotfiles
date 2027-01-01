@@ -19,3 +19,6 @@ map({ "i", "n", "x" }, "<Home>", function()
 end, { desc = "Start of text / line" })
 
 map("i", "<M-BS>", "<C-w>", { remap = true, desc = "Delete previous word" })
+
+-- Ghostty sends Cmd+S as CSI-u so Neovim sees <D-s>
+map({ "i", "n", "x", "s" }, "<D-s>", "<cmd>update<cr>", { desc = "Save File" })
